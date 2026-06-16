@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LR × MV · Startup Value-Creation Framework</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  :root {
+    --ocean: #0B2B28;
+    --ocean-mid: #0f3b37;
+    --ocean-light: #163f3b;
+    --turquoise: #00B4A0;
+    --turquoise-light: #00c8b2;
+    --turquoise-pale: rgba(0,180,160,0.12);
+    --creme: #EFEADF;
+    --creme-dark: #e5dfd3;
+    --amber: #D4840A;
+    --amber-pale: rgba(212,132,10,0.12);
+    --slate: #4A6B8A;
+    --slate-pale: rgba(74,107,138,0.12);
+    --text-primary: #1a2e2c;
+    --text-secondary: #4a5e5c;
+    --text-muted: #7a928f;
+    --border: rgba(11,43,40,0.10);
+    --shadow: 0 2px 16px rgba(11,43,40,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--creme);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    background: var(--ocean);
+    color: white;
+    padding: 48px 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,180,160,0.15);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; right: 60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,180,160,0.10);
+  }
+  .header-eyebrow {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--turquoise);
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-size: 32px;
+    font-weight: 300;
+    line-height: 1.2;
+    color: white;
+    margin-bottom: 10px;
+    letter-spacing: -0.02em;
+  }
+  .header h1 strong {
+    font-weight: 600;
+    color: var(--turquoise);
+  }
+  .header-sub {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 400;
+    max-width: 560px;
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+  .header-meta {
+    margin-top: 28px;
+    display: flex;
+    gap: 24px;
+    align-items: center;
+  }
+  .badge-timing {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  .badge-immediate { background: var(--turquoise-pale); color: var(--turquoise); border: 1px solid rgba(0,180,160,0.3); }
+  .badge-accelerating { background: var(--amber-pale); color: var(--amber); border: 1px solid rgba(212,132,10,0.3); }
+  .badge-longterm { background: var(--slate-pale); color: var(--slate); border: 1px solid rgba(74,107,138,0.3); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; }
+  .dot-immediate { background: var(--turquoise); }
+  .dot-accelerating { background: var(--amber); }
+  .dot-longterm { background: var(--slate); }
+
+  /* ─── HOW TO USE ─── */
+  .how-to-use {
+    background: white;
+    border-bottom: 1px solid var(--border);
+    padding: 24px 60px;
+  }
+  .how-to-use-inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  .how-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+    padding-top: 2px;
+    min-width: 90px;
+  }
+  .chain {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex-wrap: wrap;
+  }
+  .chain-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 14px;
+    background: var(--creme);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .chain-step .step-num {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--ocean);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .chain-arrow {
+    color: var(--turquoise);
+    font-size: 14px;
+    font-weight: 700;
+    padding: 0 6px;
+  }
+  .how-desc {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    padding-top: 2px;
+  }
+
+  /* ─── FILTER BAR ─── */
+  .filter-bar {
+    padding: 20px 60px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    background: var(--creme);
+  }
+  .filter-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-right: 4px;
+  }
+  .filter-btn {
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    background: white;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--turquoise); color: var(--ocean); }
+  .filter-btn.active { background: var(--ocean); color: white; border-color: var(--ocean); }
+
+  /* ─── MAIN CONTENT ─── */
+  .main {
+    padding: 32px 60px 60px;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+
+  /* ─── DOMAIN CARD ─── */
+  .domain-card {
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .domain-card:hover { box-shadow: 0 4px 24px rgba(11,43,40,0.12); }
+  .domain-card.hidden { display: none; }
+
+  .domain-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 28px;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    user-select: none;
+  }
+  .domain-header:hover { background: rgba(11,43,40,0.02); }
+
+  .domain-number {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    min-width: 28px;
+  }
+  .domain-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ocean);
+    flex: 1;
+    letter-spacing: -0.01em;
+  }
+  .domain-timing {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+  .timing-immediate {
+    background: var(--turquoise-pale);
+    color: var(--turquoise);
+    border: 1px solid rgba(0,180,160,0.25);
+  }
+  .timing-accelerating {
+    background: var(--amber-pale);
+    color: var(--amber);
+    border: 1px solid rgba(212,132,10,0.25);
+  }
+  .timing-longterm {
+    background: var(--slate-pale);
+    color: var(--slate);
+    border: 1px solid rgba(74,107,138,0.25);
+  }
+  .toggle-icon {
+    color: var(--text-muted);
+    font-size: 18px;
+    transition: transform 0.2s;
+    min-width: 20px;
+    text-align: center;
+  }
+  .domain-card.open .toggle-icon { transform: rotate(180deg); }
+
+  /* ─── FRAMEWORK GRID ─── */
+  .framework-grid {
+    display: none;
+    grid-template-columns: repeat(6, 1fr);
+    border-top: none;
+  }
+  .domain-card.open .framework-grid { display: grid; }
+
+  .col {
+    padding: 22px 24px 26px;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+  .col:last-child { border-right: none; }
+
+  .col-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .col-icon {
+    width: 28px; height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+  .col-label {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.3;
+  }
+
+  /* Column accent colors */
+  .col-1 .col-icon { background: rgba(11,43,40,0.08); }
+  .col-2 .col-icon { background: rgba(74,107,138,0.10); }
+  .col-3 .col-icon { background: rgba(0,180,160,0.10); }
+  .col-4 .col-icon { background: rgba(0,180,160,0.15); }
+  .col-5 .col-icon { background: rgba(212,132,10,0.10); }
+  .col-6 .col-icon { background: rgba(11,43,40,0.08); }
+  .col-6 { background: rgba(11,43,40,0.02); }
+
+  .col-body {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .col-body p { margin-bottom: 8px; }
+  .col-body p:last-child { margin-bottom: 0; }
+
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 10px;
+  }
+  .tag {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 4px;
+    background: var(--creme);
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    white-space: nowrap;
+  }
+  .tag-turquoise {
+    background: var(--turquoise-pale);
+    border-color: rgba(0,180,160,0.25);
+    color: #00897a;
+  }
+  .tag-ocean {
+    background: rgba(11,43,40,0.07);
+    border-color: rgba(11,43,40,0.15);
+    color: var(--ocean);
+  }
+  .tag-amber {
+    background: var(--amber-pale);
+    border-color: rgba(212,132,10,0.25);
+    color: var(--amber);
+  }
+  .tag-slate {
+    background: var(--slate-pale);
+    border-color: rgba(74,107,138,0.25);
+    color: var(--slate);
+  }
+
+  .verdict-block {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: rgba(11,43,40,0.04);
+    border-left: 3px solid var(--turquoise);
+    border-radius: 0 6px 6px 0;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ocean);
+    line-height: 1.5;
+  }
+  .verdict-block.amber { border-left-color: var(--amber); }
+  .verdict-block.slate { border-left-color: var(--slate); }
+
+  /* ─── ADJACENT SECTION ─── */
+  .section-divider {
+    padding: 24px 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-divider-line { flex: 1; height: 1px; background: var(--border); }
+  .section-divider-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    background: var(--ocean);
+    color: rgba(255,255,255,0.45);
+    padding: 28px 60px;
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer strong { color: rgba(255,255,255,0.7); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1100px) {
+    .framework-grid { grid-template-columns: repeat(3, 1fr); }
+    .col { border-bottom: 1px solid var(--border); }
+    .header, .main, .filter-bar, .how-to-use, .footer { padding-left: 24px; padding-right: 24px; }
+    .how-to-use-inner { flex-direction: column; gap: 14px; }
+  }
+  @media (max-width: 700px) {
+    .framework-grid { grid-template-columns: 1fr; }
+    .header h1 { font-size: 24px; }
+    .chain { gap: 4px; }
+    .chain-step { font-size: 11px; padding: 5px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-eyebrow">Motion Ventures × Lloyd's Register · Internal Strategy Tool · May 2026 · Confidential</div>
+  <h1>Startup <strong>Value-Creation Framework</strong></h1>
+  <p class="header-sub">A decision tool for evaluating where a startup sits within the maritime assurance ecosystem — and whether it represents an investment opportunity for MV and an engagement opportunity for LR.</p>
+  <div class="header-meta">
+    <span class="badge-timing badge-immediate"><span class="dot dot-immediate"></span>Immediate Priority</span>
+    <span class="badge-timing badge-accelerating"><span class="dot dot-accelerating"></span>Accelerating</span>
+    <span class="badge-timing badge-longterm"><span class="dot dot-longterm"></span>Long-term Strategic</span>
+  </div>
+</div>
+
+<!-- HOW TO USE -->
+<div class="how-to-use">
+  <div class="how-to-use-inner">
+    <div class="how-label">How to use</div>
+    <div>
+      <div class="chain">
+        <div class="chain-step"><span class="step-num">1</span> Startup Area</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-step"><span class="step-num">2</span> Industry Need</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-step"><span class="step-num">3</span> LR Value Creation</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-step"><span class="step-num">4</span> LR Services</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-step"><span class="step-num">5</span> Commercial Opportunity</div>
+        <div class="chain-arrow">→</div>
+        <div class="chain-step"><span class="step-num">6</span> MV Investment Relevance</div>
+      </div>
+      <p class="how-desc" style="margin-top:10px;">Match a startup to one of the five domains below. Each domain traces the full logic chain from the underlying industry problem through to why LR can add value, what LR would actually do, where the commercial upside sits, and why it makes the startup strategically attractive to MV.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <span class="filter-label">Filter by timing</span>
+  <button class="filter-btn active" onclick="filterDomains('all', this)">All domains</button>
+  <button class="filter-btn" onclick="filterDomains('immediate', this)">Immediate priority</button>
+  <button class="filter-btn" onclick="filterDomains('accelerating', this)">Accelerating</button>
+  <button class="filter-btn" onclick="filterDomains('longterm', this)">Long-term strategic</button>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- ───────────────────────────────────── DOMAIN 1 ── -->
+  <div class="domain-card open" data-timing="immediate" id="domain-1">
+    <div class="domain-header" onclick="toggleCard('domain-1')">
+      <span class="domain-number">01</span>
+      <span class="domain-title">Maritime Cybersecurity Assurance</span>
+      <span class="domain-timing timing-immediate">Immediate · Commercially Active</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="framework-grid">
+      <!-- Col 1: Startup Area -->
+      <div class="col col-1">
+        <div class="col-header">
+          <div class="col-icon">🎯</div>
+          <div class="col-label">Startup Area</div>
+        </div>
+        <div class="col-body">
+          <p>Startups building OT/IT security monitoring, vessel threat detection, cyber risk scoring, network segmentation, or compliance automation for maritime and offshore environments.</p>
+          <div class="tag-list">
+            <span class="tag">OT/IT Security</span>
+            <span class="tag">Vessel Threat Detection</span>
+            <span class="tag">Cyber Risk Scoring</span>
+            <span class="tag">Fleet Security SaaS</span>
+          </div>
+        </div>
+      </div>
+      <!-- Col 2: Industry Need -->
+      <div class="col col-2">
+        <div class="col-header">
+          <div class="col-icon">⚠️</div>
+          <div class="col-label">Industry Need</div>
+        </div>
+        <div class="col-body">
+          <p>Vessels are increasingly connected — onboard OT systems, satcom links, shore-side fleet management, port interfaces — yet most operators still treat cyber compliance as a point-in-time exercise.</p>
+          <p>IMO MSC.428(98) mandates cyber risk within ISM safety management. IACS UR E26 and E27 extend requirements to ship design. Hull and P&I underwriters are tightening terms based on cyber exposure.</p>
+          <div class="tag-list">
+            <span class="tag-slate">IMO MSC.428(98)</span>
+            <span class="tag-slate">IACS UR E26/E27</span>
+            <span class="tag-slate">P&I Pricing Pressure</span>
+          </div>
+        </div>
+      </div>
+      <!-- Col 3: LR Value Creation -->
+      <div class="col col-3">
+        <div class="col-header">
+          <div class="col-icon">🔒</div>
+          <div class="col-label">LR Value Creation</div>
+        </div>
+        <div class="col-body">
+          <p>LR provides the independent, regulator-accepted trust layer that operators, insurers, and flag states require. A startup's cybersecurity product gains institutional credibility when validated or integrated with LR's existing cyber programme.</p>
+          <p>LR can bridge the gap between a vendor's point-in-time capability and the continuous operational assurance posture the market increasingly demands.</p>
+          <div class="verdict-block">LR closes the trust gap between a startup's technical capability and regulator/insurer acceptance at fleet scale.</div>
+        </div>
+      </div>
+      <!-- Col 4: LR Services -->
+      <div class="col col-4">
+        <div class="col-header">
+          <div class="col-icon">🛠</div>
+          <div class="col-label">LR Services Applied</div>
+        </div>
+        <div class="col-body">
+          <p><strong>ShipRight Cyber Notations</strong> — class notations evidencing compliance with IMO MSC.428(98); covers cyber risk register, OT/IT boundary controls, network architecture, ISM-aligned cyber content.</p>
+          <p><strong>Cyber Advisory</strong> — supports operators in maturing cyber management plans before formal assessment.</p>
+          <p><strong>Software Conformity Assessment (SCA)</strong> — for safety-relevant software components of a cybersecurity product.</p>
+          <div class="tag-list">
+            <span class="tag-turquoise">ShipRight Cyber Notations</span>
+            <span class="tag-turquoise">Cyber Advisory</span>
+            <span class="tag-turquoise">SCA</span>
+          </div>
+        </div>
+      </div>
+      <!-- Col 5: Commercial Opportunity -->
+      <div class="col col-5">
+        <div class="col-header">
+          <div class="col-icon">💰</div>
+          <div class="col-label">Commercial Opportunity for LR</div>
+        </div>
+        <div class="col-body">
+          <p><strong>Continuous cyber certification</strong> — subscription-based trust monitoring replacing annual point-in-time audits. Same operator relationships, extended into a recurring service.</p>
+          <p><strong>Cross-stakeholder risk scoring</strong> — a single, regulator-accepted cyber score consolidating fragmented attestations for underwriters, port-state control, and flag states.</p>
+          <p><strong>OEM/vendor qualification</strong> — revenue from assessing cyber products seeking LR endorsement for fleet-scale deployment.</p>
+          <div class="tag-list">
+            <span class="tag-amber">Subscription Certification</span>
+            <span class="tag-amber">Risk Scoring Product</span>
+            <span class="tag-amber">Vendor Qualification Fees</span>
+          </div>
+        </div>
+      </div>
+      <!-- Col 6: MV Investment Relevance -->
+      <div class="col col-6">
+        <div class="col-header">
+          <div class="col-icon">⚡</div>
+          <div class="col-label">MV Investment Relevance</div>
+        </div>
+        <div class="col-body">
+          <p><strong>Why high priority:</strong> Regulatory mandate is in force now — demand is not speculative. Insurers are already pricing cyber exposure, creating a second commercial pull.</p>
+          <p><strong>LR as moat:</strong> A startup whose product is integrated into LR's ShipRight framework or endorsed by LR has a structural distribution and credibility advantage competitors cannot easily replicate.</p>
+          <p><strong>MV investment signal:</strong> Look for startups building continuous monitoring infrastructure whose data architecture is compatible with LR's audit-grade evidence requirements.</p>
+          <div class="verdict-block">HIGH PRIORITY — regulatory demand confirmed, LR service pathway clear, moat through LR integration.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────── DOMAIN 2 ── -->
+  <div class="domain-card" data-timing="immediate" id="domain-2">
+    <div class="domain-header" onclick="toggleCard('domain-2')">
+      <span class="domain-number">02</span>
+      <span class="domain-title">Real-Time Compliance & Data Assurance</span>
+      <span class="domain-timing timing-immediate">Immediate · Commercially Active</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="framework-grid">
+      <div class="col col-1">
+        <div class="col-header">
+          <div class="col-icon">🎯</div>
+          <div class="col-label">Startup Area</div>
+        </div>
+        <div class="col-body">
+          <p>Startups building emissions data infrastructure, compliance automation, sensor-to-report pipelines, fleet data platforms, or voyage performance management tools that feed into regulatory reporting.</p>
+          <div class="tag-list">
+            <span class="tag">Emissions Data Platforms</span>
+            <span class="tag">Compliance Automation</span>
+            <span class="tag">Sensor-to-Report Pipelines</span>
+            <span class="tag">Fleet Data SaaS</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-2">
+        <div class="col-header">
+          <div class="col-icon">⚠️</div>
+          <div class="col-label">Industry Need</div>
+        </div>
+        <div class="col-body">
+          <p>Operators now face continuous, multi-regime data obligations: EU ETS (Jan 2024), FuelEU Maritime (Jan 2025), IMO DCS, and CII all require live data flows — not annual filings.</p>
+          <p>The underlying data is generated by disparate systems that don't interoperate. Operators cannot answer: <em>"Is the number I'm about to submit defensible?"</em></p>
+          <div class="tag-list">
+            <span class="tag-slate">EU ETS</span>
+            <span class="tag-slate">FuelEU Maritime</span>
+            <span class="tag-slate">IMO DCS</span>
+            <span class="tag-slate">CII</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-3">
+        <div class="col-header">
+          <div class="col-icon">🔒</div>
+          <div class="col-label">LR Value Creation</div>
+        </div>
+        <div class="col-body">
+          <p>LR is already an accredited verifier under EU MRV, IMO DCS, and EU ETS — it has established methodology, data lineage standards, and multi-regulator credibility. LR's OneOcean subsidiary operates in the same operational data layer.</p>
+          <p>The expansion: from periodic document-anchored verification to continuous-stream verification with provable data lineage from sensor to submission.</p>
+          <div class="verdict-block">LR is the only entity that can provide audit-grade operational data lineage trusted by both the IMO and the European Commission simultaneously.</div>
+        </div>
+      </div>
+      <div class="col col-4">
+        <div class="col-header">
+          <div class="col-icon">🛠</div>
+          <div class="col-label">LR Services Applied</div>
+        </div>
+        <div class="col-body">
+          <p><strong>EU MRV / IMO DCS / EU ETS Verification</strong> — audit of monitoring plans, review of source data (mass-flow meters, bunker delivery notes, voyage logs), issuance of verified statements.</p>
+          <p><strong>OneOcean Integration</strong> — the digital operations footprint through which continuous-layer products can be delivered.</p>
+          <p><strong>SCA</strong> — conformity assessment for compliance software modules.</p>
+          <div class="tag-list">
+            <span class="tag-turquoise">EU MRV Verification</span>
+            <span class="tag-turquoise">IMO DCS / ETS</span>
+            <span class="tag-turquoise">OneOcean</span>
+            <span class="tag-turquoise">SCA</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-5">
+        <div class="col-header">
+          <div class="col-icon">💰</div>
+          <div class="col-label">Commercial Opportunity for LR</div>
+        </div>
+        <div class="col-body">
+          <p><strong>Continuous-stream verification</strong> — evolving annual verification contracts into subscription compliance services with real-time monitoring.</p>
+          <p><strong>Trusted data environments</strong> — infrastructure where regulators, insurers, and counterparties rely on the same LR-assured source of operational truth.</p>
+          <p><strong>Operator data integration fees</strong> — revenue from connecting operator systems to LR's verification methodology via OneOcean.</p>
+          <div class="tag-list">
+            <span class="tag-amber">Continuous Verification SaaS</span>
+            <span class="tag-amber">Trusted Data Environments</span>
+            <span class="tag-amber">OneOcean Integration Revenue</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-6">
+        <div class="col-header">
+          <div class="col-icon">⚡</div>
+          <div class="col-label">MV Investment Relevance</div>
+        </div>
+        <div class="col-body">
+          <p><strong>Why high priority:</strong> Multi-regime regulatory pain is acute today. Operators are producing compliance reports but cannot defend the underlying data — creating urgent demand for trusted orchestration.</p>
+          <p><strong>LR as moat:</strong> A startup whose data infrastructure plugs into LR's verification methodology inherits LR's multi-regulator credibility. Competitors without LR standing face a structural trust deficit.</p>
+          <p><strong>MV investment signal:</strong> Look for startups building sensor-to-report data pipelines with auditability as a first-class design principle — LR can verify, accredit, and distribute.</p>
+          <div class="verdict-block">HIGH PRIORITY — regulatory pain is operational today, LR accreditation provides competitive moat, OneOcean is the natural distribution channel.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────── DOMAIN 3 ── -->
+  <div class="domain-card" data-timing="immediate" id="domain-3">
+    <div class="domain-header" onclick="toggleCard('domain-3')">
+      <span class="domain-number">03</span>
+      <span class="domain-title">Operational Decarbonisation Assurance</span>
+      <span class="domain-timing timing-immediate">Immediate · Commercially Active</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="framework-grid">
+      <div class="col col-1">
+        <div class="col-header">
+          <div class="col-icon">🎯</div>
+          <div class="col-label">Startup Area</div>
+        </div>
+        <div class="col-body">
+          <p>Startups in alternative fuels (methanol, LNG, ammonia, hydrogen), AI-driven voyage and fuel optimisation, hull performance monitoring, carbon intensity forecasting, or green fuel supply-chain verification.</p>
+          <div class="tag-list">
+            <span class="tag">Alternative Fuels</span>
+            <span class="tag">Voyage Optimisation AI</span>
+            <span class="tag">Hull Performance</span>
+            <span class="tag">Carbon Intensity Tools</span>
+            <span class="tag">Green Fuel Verification</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-2">
+        <div class="col-header">
+          <div class="col-icon">⚠️</div>
+          <div class="col-label">Industry Need</div>
+        </div>
+        <div class="col-body">
+          <p>FuelEU Maritime (Jan 2025) introduced well-to-wake fuel-intensity targets. EU ETS puts a direct commercial cost on every tonne of CO₂. CII places a continuous performance lens on every fleet.</p>
+          <p>Carbon claims are now commercially priced — and integrity risk on those claims is also priced. Most operators cannot independently defend the quality of their emissions data or the logic behind their optimisation models.</p>
+          <div class="tag-list">
+            <span class="tag-slate">FuelEU Maritime</span>
+            <span class="tag-slate">EU ETS</span>
+            <span class="tag-slate">CII</span>
+            <span class="tag-slate">Well-to-Wake</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-3">
+        <div class="col-header">
+          <div class="col-icon">🔒</div>
+          <div class="col-label">LR Value Creation</div>
+        </div>
+        <div class="col-body">
+          <p>LR is already an emissions verifier at the output layer and a classification society for alternative-fuelled tonnage (methanol, LNG, ammonia). The expansion is into the operational decision layer — assuring that voyage, routing, and fuel-burn optimisation models produce defensible emissions outcomes.</p>
+          <p>This is not "is the number right?" but "is the operational system producing the number trustworthy?"</p>
+          <div class="verdict-block">LR is uniquely positioned to verify the full chain: fuel supply → on-board consumption → voyage optimisation → reported emissions.</div>
+        </div>
+      </div>
+      <div class="col col-4">
+        <div class="col-header">
+          <div class="col-icon">🛠</div>
+          <div class="col-label">LR Services Applied</div>
+        </div>
+        <div class="col-body">
+          <p><strong>Emissions Verification</strong> — accredited under EU MRV, IMO DCS, EU ETS; the regulatory standing that makes LR's assurance bankable.</p>
+          <p><strong>Alternative Fuel Class Notations</strong> — methanol, LNG, ammonia-ready, hydrogen feasibility; applied to novel propulsion systems.</p>
+          <p><strong>Technology Qualification (TQ)</strong> — for novel fuel-handling systems and propulsion concepts outside existing rules.</p>
+          <p><strong>SCA</strong> — for AI voyage/fuel optimisation software components.</p>
+          <div class="tag-list">
+            <span class="tag-turquoise">Emissions Verification</span>
+            <span class="tag-turquoise">Alt-Fuel Notations</span>
+            <span class="tag-turquoise">Technology Qualification</span>
+            <span class="tag-turquoise">SCA</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-5">
+        <div class="col-header">
+          <div class="col-icon">💰</div>
+          <div class="col-label">Commercial Opportunity for LR</div>
+        </div>
+        <div class="col-body">
+          <p><strong>AI optimisation model assurance</strong> — validating voyage/fuel AI not as a vendor claim, but as an auditable regulatory and commercial input.</p>
+          <p><strong>Carbon intensity forecasting assurance</strong> — third-party validation of CII/CII-forecast models for charter-party and trade finance use.</p>
+          <p><strong>Fuel-pathway verification</strong> — well-to-wake green fuel claims as alternative-fuel supply chains scale and face commercial scrutiny.</p>
+          <p><strong>Greenwashing-risk infrastructure</strong> — as the cost of unverified claims rises across financiers, charterers, and port states.</p>
+          <div class="tag-list">
+            <span class="tag-amber">AI Model Assurance</span>
+            <span class="tag-amber">Carbon Forecasting Validation</span>
+            <span class="tag-amber">Well-to-Wake Verification</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-6">
+        <div class="col-header">
+          <div class="col-icon">⚡</div>
+          <div class="col-label">MV Investment Relevance</div>
+        </div>
+        <div class="col-body">
+          <p><strong>Why high priority:</strong> Commercial cost of emissions is real today — FuelEU and EU ETS translate directly into P&L. This is the largest addressable pool of operator spend in the short term.</p>
+          <p><strong>LR as moat:</strong> An alternative fuel startup or voyage optimisation platform with LR TQ or SCA carries a regulatory and commercial credibility advantage over unvalidated competitors. LR classification is often a pre-condition for commercial deployment.</p>
+          <p><strong>MV investment signal:</strong> Prioritise startups where LR's existing alt-fuel class notations or TQ framework directly applies — validation is already operational, not speculative.</p>
+          <div class="verdict-block">HIGH PRIORITY — commercial pain is P&L-denominated today, LR validation is a market-access requirement, not a nice-to-have.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────── DOMAIN 4 ── -->
+  <div class="domain-card" data-timing="accelerating" id="domain-4">
+    <div class="domain-header" onclick="toggleCard('domain-4')">
+      <span class="domain-number">04</span>
+      <span class="domain-title">Maritime AI Governance</span>
+      <span class="domain-timing timing-accelerating">Accelerating · Standards Forming</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="framework-grid">
+      <div class="col col-1">
+        <div class="col-header">
+          <div class="col-icon">🎯</div>
+          <div class="col-label">Startup Area</div>
+        </div>
+        <div class="col-body">
+          <p>Startups deploying AI in routing, predictive maintenance, voyage performance, anomaly detection, or early autonomy stacks — where model decisions flow into safety-critical or regulatory contexts.</p>
+          <div class="tag-list">
+            <span class="tag">AI Routing</span>
+            <span class="tag">Predictive Maintenance</span>
+            <span class="tag">Anomaly Detection</span>
+            <span class="tag">Voyage Performance AI</span>
+            <span class="tag">Autonomy Stacks</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-2">
+        <div class="col-header">
+          <div class="col-icon">⚠️</div>
+          <div class="col-label">Industry Need</div>
+        </div>
+        <div class="col-body">
+          <p>AI is already embedded across the maritime operational stack. What doesn't yet exist is a credible, independent framework for assuring how those AI systems behave — their explainability, decision traceability, resilience under operational stress, and the boundary between machine recommendation and human accountability.</p>
+          <p>Aviation and automotive are further ahead. The IMO is engaged but a binding maritime AI regime is years out — the window to shape it is open now.</p>
+          <div class="tag-list">
+            <span class="tag-slate">IMO AI Engagement</span>
+            <span class="tag-slate">IACS Standards Gap</span>
+            <span class="tag-slate">EASA / UNECE Precedents</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-3">
+        <div class="col-header">
+          <div class="col-icon">🔒</div>
+          <div class="col-label">LR Value Creation</div>
+        </div>
+        <div class="col-body">
+          <p>LR's SCA and TQ programmes are already in place — both translate naturally into AI assurance because the underlying posture (trusted third party, evidence-based, multi-stakeholder credibility) is identical. The methodological foundation doesn't need to be built from scratch.</p>
+          <p>The expansion: formalising what SCA and TQ become when applied specifically to AI — model governance, explainability evidence, human-oversight design, decision traceability.</p>
+          <div class="verdict-block amber">LR is the only class society that can combine standards-setting influence at IACS/IMO with deployed operational programmes (SCA, TQ) ready to underpin AI assurance today.</div>
+        </div>
+      </div>
+      <div class="col col-4">
+        <div class="col-header">
+          <div class="col-icon">🛠</div>
+          <div class="col-label">LR Services Applied</div>
+        </div>
+        <div class="col-body">
+          <p><strong>Software Conformity Assessment (SCA)</strong> — assessing AI model functional requirements, development lifecycle, verification testing, and configuration management for safety-relevant AI on board.</p>
+          <p><strong>Technology Qualification (TQ)</strong> — structured methodology: requirement specification, risk identification, qualification activities, evidence generation — applied to AI decision systems.</p>
+          <p><strong>Standards participation</strong> — IACS working groups, IMO MASS Code development, shaping the regulatory framework from the inside.</p>
+          <div class="tag-list">
+            <span class="tag-turquoise">SCA for AI</span>
+            <span class="tag-turquoise">TQ for AI Systems</span>
+            <span class="tag-turquoise">IACS Standards Work</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-5">
+        <div class="col-header">
+          <div class="col-icon">💰</div>
+          <div class="col-label">Commercial Opportunity for LR</div>
+        </div>
+        <div class="col-body">
+          <p><strong>Branded Maritime AI Assurance Framework</strong> — covering model governance, human-oversight design, decision traceability, and operational resilience. A certifiable framework operators and OEMs buy into.</p>
+          <p><strong>Fleet-scale AI validation</strong> — independent validation before safety-relevant AI is deployed at fleet scale; insurers and flag states require it.</p>
+          <p><strong>Standards authorship premium</strong> — institutions that write the framework collect the assurance fees when it becomes regulation. This is the highest-value structural position.</p>
+          <div class="tag-list">
+            <span class="tag-amber">AI Certification Framework</span>
+            <span class="tag-amber">Fleet-Scale Validation</span>
+            <span class="tag-amber">Standards Authorship</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-6">
+        <div class="col-header">
+          <div class="col-icon">⚡</div>
+          <div class="col-label">MV Investment Relevance</div>
+        </div>
+        <div class="col-body">
+          <p><strong>Why watch closely:</strong> Standards are still forming — this is the window to back companies that will define the framework, not just comply with it. Timing is critical.</p>
+          <p><strong>LR as moat:</strong> A maritime AI startup that co-develops its governance framework with LR — or receives LR's first AI assurance notation — has first-mover credibility that compounds as regulation solidifies.</p>
+          <p><strong>MV investment signal:</strong> Look for AI startups where explainability and auditability are built into the architecture, not added post-hoc. These are the ones LR can most easily certify — and that gap is a moat.</p>
+          <div class="verdict-block amber">WATCHLIST → HIGH PRIORITY — standards window is open now; first-mover LR assurance creates structural positioning before regulation locks in competitors.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────── DOMAIN 5 ── -->
+  <div class="domain-card" data-timing="longterm" id="domain-5">
+    <div class="domain-header" onclick="toggleCard('domain-5')">
+      <span class="domain-number">05</span>
+      <span class="domain-title">Autonomy & Human-Machine Governance</span>
+      <span class="domain-timing timing-longterm">Long-term Strategic · Foundation Phase</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="framework-grid">
+      <div class="col col-1">
+        <div class="col-header">
+          <div class="col-icon">🎯</div>
+          <div class="col-label">Startup Area</div>
+        </div>
+        <div class="col-body">
+          <p>Startups building remote operations centres, machine-assisted navigation, sensor fusion, decision-support AI, or autonomous vessel systems — where human and machine share or transfer operational control.</p>
+          <div class="tag-list">
+            <span class="tag">Autonomous Navigation</span>
+            <span class="tag">Remote Operations</span>
+            <span class="tag">Sensor Fusion</span>
+            <span class="tag">Decision-Support AI</span>
+            <span class="tag">MASS Systems</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-2">
+        <div class="col-header">
+          <div class="col-icon">⚠️</div>
+          <div class="col-label">Industry Need</div>
+        </div>
+        <div class="col-body">
+          <p>The IMO MASS Code is in non-mandatory development. Class societies including DNV, ABS, ClassNK, BV, and LR are all positioning around autonomy notations. Yara Birkeland, Mayflower, Avikus HiNAS retrofits, and autonomous ferry programmes are producing real operational evidence.</p>
+          <p>Insurance and regulatory regimes need an assurance authority they can build on. No institution yet owns integrated assurance across software, operators, AI agents, and the physical asset.</p>
+          <div class="tag-list">
+            <span class="tag-slate">IMO MASS Code</span>
+            <span class="tag-slate">MASS Levels 1–4</span>
+            <span class="tag-slate">Insurance Frameworks</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-3">
+        <div class="col-header">
+          <div class="col-icon">🔒</div>
+          <div class="col-label">LR Value Creation</div>
+        </div>
+        <div class="col-body">
+          <p>LR's classification authority is the institutional infrastructure into which autonomy assurance must plug. TQ is already applied to autonomy-relevant systems (navigation decision-support, sensor integration). SCA covers safety-critical software.</p>
+          <p>What's missing — and what LR can uniquely provide — is integrated assurance across the human-machine boundary: end-to-end, not system-by-system.</p>
+          <div class="verdict-block slate">Early authority on the path to autonomy compounds into authority on full autonomy when it commercialises. The institutions that position now capture the assurance economy for a generation.</div>
+        </div>
+      </div>
+      <div class="col col-4">
+        <div class="col-header">
+          <div class="col-icon">🛠</div>
+          <div class="col-label">LR Services Applied</div>
+        </div>
+        <div class="col-body">
+          <p><strong>Technology Qualification (TQ)</strong> — applied to autonomy-relevant systems: navigation decision-support, sensor integration, autonomous operations.</p>
+          <p><strong>SCA</strong> — for safety-critical software within autonomous and remote-ops systems.</p>
+          <p><strong>Classification Authority</strong> — the institutional foundation that autonomy assurance must ultimately plug into; LR's class record travels with the vessel.</p>
+          <p><strong>IMO MASS Code participation</strong> — active development of the non-mandatory code, positioning LR within the standards architecture.</p>
+          <div class="tag-list">
+            <span class="tag-turquoise">TQ for Autonomy</span>
+            <span class="tag-turquoise">SCA</span>
+            <span class="tag-turquoise">Classification Authority</span>
+            <span class="tag-turquoise">MASS Code Work</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-5">
+        <div class="col-header">
+          <div class="col-icon">💰</div>
+          <div class="col-label">Commercial Opportunity for LR</div>
+        </div>
+        <div class="col-body">
+          <p><strong>MASS Level 1–3 Notations</strong> — the first commercially meaningful assurance product as partial autonomy scales. Human-machine interface assurance and remote operations governance.</p>
+          <p><strong>Operational risk scoring for AI agents</strong> — liability-grade validation that insurers and flag states require before insuring semi-autonomous vessels.</p>
+          <p><strong>Long-arc structural positioning</strong> — when commercial autonomy arrives, the classification society that defined the assurance framework captures the certification market for a generation.</p>
+          <div class="tag-list">
+            <span class="tag-amber">MASS Notations</span>
+            <span class="tag-amber">AI Agent Risk Scoring</span>
+            <span class="tag-amber">Long-arc Market Position</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-6">
+        <div class="col-header">
+          <div class="col-icon">⚡</div>
+          <div class="col-label">MV Investment Relevance</div>
+        </div>
+        <div class="col-body">
+          <p><strong>Why strategic (not speculative):</strong> Commercial autonomy is years out, but foundation-building investment is valid now. The companies that develop with LR's classification framework embedded will have structural advantages over those that must retrofit assurance later.</p>
+          <p><strong>LR as moat:</strong> For an autonomy startup, an LR TQ engagement or MASS notation is a market-access gate. Competitors without it face regulatory and insurance barriers that cannot be bypassed.</p>
+          <p><strong>MV investment signal:</strong> Back startups building partial-autonomy and remote-ops infrastructure (MASS levels 1–2) over full-autonomy plays. LR's TQ and SCA are deployable here today.</p>
+          <div class="verdict-block slate">LONG-TERM WATCHLIST — invest in companies building toward partial autonomy where LR engagement is viable now; monitor for MASS Code progress.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────────────────────────────── ADJACENT LANES ── -->
+  <div class="section-divider">
+    <div class="section-divider-line"></div>
+    <div class="section-divider-label">Adjacent Lanes · Narrower Scope · Illustrative of LR's Operational Verification Pattern</div>
+    <div class="section-divider-line"></div>
+  </div>
+
+  <!-- ADJACENT 1 -->
+  <div class="domain-card" data-timing="adjacent" id="domain-adj1">
+    <div class="domain-header" onclick="toggleCard('domain-adj1')">
+      <span class="domain-number">A1</span>
+      <span class="domain-title">Hull Performance & Antifouling Verification</span>
+      <span class="domain-timing timing-longterm" style="background:rgba(11,43,40,0.07);color:#4a5e5c;border-color:rgba(11,43,40,0.15);">Adjacent · Mid-Term · Operational Efficiency</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="framework-grid">
+      <div class="col col-1">
+        <div class="col-header">
+          <div class="col-icon">🎯</div>
+          <div class="col-label">Startup Area</div>
+        </div>
+        <div class="col-body">
+          <p>Startups in hull performance monitoring, antifouling coatings, ultrasonic antifouling systems (e.g. Sonihull, HASYTEC), in-water cleaning robotics, or biofouling management technology.</p>
+          <div class="tag-list">
+            <span class="tag">Hull Performance Monitoring</span>
+            <span class="tag">Antifouling Systems</span>
+            <span class="tag">In-Water Cleaning Robotics</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-2">
+        <div class="col-header">
+          <div class="col-icon">⚠️</div>
+          <div class="col-label">Industry Need</div>
+        </div>
+        <div class="col-body">
+          <p>Hull condition directly affects fuel consumption and emissions — both now commercially priced under EU ETS, FuelEU, and CII. Vendors make performance claims that no third party validates at fleet scale. IMO 2023 Biofouling Guidelines (MEPC.378(80)) provide a regulatory frame.</p>
+        </div>
+      </div>
+      <div class="col col-3">
+        <div class="col-header">
+          <div class="col-icon">🔒</div>
+          <div class="col-label">LR Value Creation</div>
+        </div>
+        <div class="col-body">
+          <p>TQ's structured sequence — requirement spec, risk identification, qualification activities, evidence — is directly applicable to novel antifouling and hull-performance systems where no recognised testing standards yet exist. Emissions verification creates the regulatory bridge for performance attribution.</p>
+        </div>
+      </div>
+      <div class="col col-4">
+        <div class="col-header">
+          <div class="col-icon">🛠</div>
+          <div class="col-label">LR Services Applied</div>
+        </div>
+        <div class="col-body">
+          <div class="tag-list">
+            <span class="tag-turquoise">Technology Qualification (TQ)</span>
+            <span class="tag-turquoise">Emissions Verification</span>
+            <span class="tag-turquoise">IMO Biofouling Guidelines Support</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-5">
+        <div class="col-header">
+          <div class="col-icon">💰</div>
+          <div class="col-label">Commercial Opportunity for LR</div>
+        </div>
+        <div class="col-body">
+          <p>Most valuable as a bundle within a broader operational-verification offering, or as a performance-attribution input to CII/FuelEU reporting. Not a standalone pillar — a value-add within Domain 3.</p>
+        </div>
+      </div>
+      <div class="col col-6">
+        <div class="col-header">
+          <div class="col-icon">⚡</div>
+          <div class="col-label">MV Investment Relevance</div>
+        </div>
+        <div class="col-body">
+          <p>Assess within the decarbonisation lens (Domain 3). Hull performance startups whose claims can be independently validated via LR TQ gain a differentiating commercial credential. Screen for compatibility with LR's emissions verification data layer.</p>
+          <div class="verdict-block slate">ASSESS UNDER DOMAIN 3 — bundled opportunity, not standalone priority.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADJACENT 2 -->
+  <div class="domain-card" data-timing="adjacent" id="domain-adj2">
+    <div class="domain-header" onclick="toggleCard('domain-adj2')">
+      <span class="domain-number">A2</span>
+      <span class="domain-title">Model-Driven Operational Decisions (Routing & Voyage Optimisation)</span>
+      <span class="domain-timing timing-longterm" style="background:rgba(11,43,40,0.07);color:#4a5e5c;border-color:rgba(11,43,40,0.15);">Adjacent · Near-Term · Embedded in Compliance Assurance</span>
+      <span class="toggle-icon">▾</span>
+    </div>
+    <div class="framework-grid">
+      <div class="col col-1">
+        <div class="col-header">
+          <div class="col-icon">🎯</div>
+          <div class="col-label">Startup Area</div>
+        </div>
+        <div class="col-body">
+          <p>AI routing, weather optimisation, and voyage performance platforms (e.g. Orca AI, Nautilus Labs, ZeroNorth) whose model outputs feed directly into CII, EU ETS, or FuelEU compliance reporting.</p>
+          <div class="tag-list">
+            <span class="tag">AI Routing Platforms</span>
+            <span class="tag">Weather Optimisation</span>
+            <span class="tag">Voyage Performance</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-2">
+        <div class="col-header">
+          <div class="col-icon">⚠️</div>
+          <div class="col-label">Industry Need</div>
+        </div>
+        <div class="col-body">
+          <p>When a vendor's AI routing system produces outputs that flow into regulatory reporting, the integrity of that model — its inputs, assumptions, decision logic — becomes part of the audit chain. LR is not a weather platform; it is the verifier of model-driven decisions whose outputs become regulatory record.</p>
+        </div>
+      </div>
+      <div class="col col-3">
+        <div class="col-header">
+          <div class="col-icon">🔒</div>
+          <div class="col-label">LR Value Creation</div>
+        </div>
+        <div class="col-body">
+          <p>SCA provides the framework for assuring the model itself. Emissions verification provides the framework for assuring the regulatory output. OneOcean is operationally adjacent. LR's role: audit-grade integrity of model outputs that feed downstream reporting.</p>
+        </div>
+      </div>
+      <div class="col col-4">
+        <div class="col-header">
+          <div class="col-icon">🛠</div>
+          <div class="col-label">LR Services Applied</div>
+        </div>
+        <div class="col-body">
+          <div class="tag-list">
+            <span class="tag-turquoise">SCA</span>
+            <span class="tag-turquoise">EU MRV / ETS Verification</span>
+            <span class="tag-turquoise">OneOcean</span>
+          </div>
+        </div>
+      </div>
+      <div class="col col-5">
+        <div class="col-header">
+          <div class="col-icon">💰</div>
+          <div class="col-label">Commercial Opportunity for LR</div>
+        </div>
+        <div class="col-body">
+          <p>Audit-grade model integrity verification as a service for platforms whose outputs enter the regulatory audit chain. Not a standalone business — embedded within Domain 2 (Compliance Assurance) and Domain 3 (Decarbonisation).</p>
+        </div>
+      </div>
+      <div class="col col-6">
+        <div class="col-header">
+          <div class="col-icon">⚡</div>
+          <div class="col-label">MV Investment Relevance</div>
+        </div>
+        <div class="col-body">
+          <p>Routing and voyage optimisation startups gain a significant commercial advantage if LR can certify the integrity of their compliance-relevant model outputs. Screen for architecture compatibility with LR's SCA methodology.</p>
+          <div class="verdict-block slate">ASSESS UNDER DOMAINS 2 & 3 — model integrity assurance is the sub-surface opportunity, not weather intelligence.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <span><strong>Motion Ventures × Lloyd's Register</strong> · Startup Value-Creation Framework · May 2026 · Confidential · motion.vc</span>
+  <span>Source: LR Strategy Research Memo — From Asset-Centric to System-Centric Assurance</span>
+</div>
+
+<script>
+  function toggleCard(id) {
+    const card = document.getElementById(id);
+    card.classList.toggle('open');
+  }
+
+  function filterDomains(timing, btn) {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    document.querySelectorAll('.domain-card').forEach(card => {
+      if (timing === 'all') {
+        card.classList.remove('hidden');
+      } else if (timing === 'immediate') {
+        card.classList.toggle('hidden', card.dataset.timing !== 'immediate');
+      } else if (timing === 'accelerating') {
+        card.classList.toggle('hidden', card.dataset.timing !== 'accelerating');
+      } else if (timing === 'longterm') {
+        const t = card.dataset.timing;
+        card.classList.toggle('hidden', t !== 'longterm' && t !== 'adjacent');
+      }
+    });
+  }
+</script>
+</body>
+</html>
